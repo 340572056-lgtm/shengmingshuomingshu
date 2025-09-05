@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人定位测评平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>个人定位测评平台</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#life-manual" class="nav-link">生命说明书</a>
+                <a href="#advantage" class="nav-link">个人优势挖掘</a>
+                <a href="#report" class="nav-link">我的报告</a>
+            </div>
+        </nav>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <section id="home" class="section active">
+                <div class="hero">
+                    <h2>发现你的独特价值，开启商业定位之旅</h2>
+                    <p>通过科学的测评体系，帮助你深入了解自己，挖掘个人优势，实现精准的商业定位</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary" onclick="startAssessment('life-manual')">开始《生命说明书》测评</button>
+                        <button class="btn btn-secondary" onclick="startAssessment('advantage')">进行《个人优势挖掘》</button>
+                    </div>
+                </div>
+                
+                <div class="process-flow">
+                    <h3>测评流程</h3>
+                    <div class="flow-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h4>生命说明书测评</h4>
+                            <p>深入了解你的人生价值观和核心驱动力</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h4>个人优势挖掘</h4>
+                            <p>发现你的天赋才能和独特优势</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h4>合并分析报告</h4>
+                            <p>获得综合性的个人定位分析报告</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h4>专业指导</h4>
+                            <p>选择咨询师或参加培训营进行深度定位</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 生命说明书测评 -->
+            <section id="life-manual" class="section">
+                <div class="assessment-header">
+                    <h2>《生命说明书》测评</h2>
+                    <p>通过以下问题，我们将帮助你深入了解自己的人生价值观和核心驱动力</p>
+                    <div class="progress-bar">
+                        <div class="progress" id="life-progress"></div>
+                    </div>
+                    <span class="progress-text" id="life-progress-text">第 1 题 / 共 8 题</span>
+                </div>
+                
+                <div class="question-container" id="life-questions">
+                    <!-- 问题将通过JavaScript动态加载 -->
+                </div>
+                
+                <div class="assessment-controls">
+                    <button class="btn btn-secondary" id="life-prev" onclick="previousQuestion('life-manual')" disabled>上一题</button>
+                    <button class="btn btn-primary" id="life-next" onclick="nextQuestion('life-manual')">下一题</button>
+                    <button class="btn btn-success" id="life-submit" onclick="submitAssessment('life-manual')" style="display:none;">提交测评</button>
+                </div>
+            </section>
+
+            <!-- 个人优势挖掘测评 -->
+            <section id="advantage" class="section">
+                <div class="assessment-header">
+                    <h2>《个人优势挖掘》测评</h2>
+                    <p>发现你的天赋才能和独特优势，找到最适合你的发展方向</p>
+                    <div class="progress-bar">
+                        <div class="progress" id="advantage-progress"></div>
+                    </div>
+                    <span class="progress-text" id="advantage-progress-text">第 1 题 / 共 12 题</span>
+                </div>
+                
+                <div class="question-container" id="advantage-questions">
+                    <!-- 问题将通过JavaScript动态加载 -->
+                </div>
+                
+                <div class="assessment-controls">
+                    <button class="btn btn-secondary" id="advantage-prev" onclick="previousQuestion('advantage')" disabled>上一题</button>
+                    <button class="btn btn-primary" id="advantage-next" onclick="nextQuestion('advantage')">下一题</button>
+                    <button class="btn btn-success" id="advantage-submit" onclick="submitAssessment('advantage')" style="display:none;">提交测评</button>
+                </div>
+            </section>
+
+            <!-- 测评报告 -->
+            <section id="report" class="section">
+                <div class="report-header">
+                    <h2>我的测评报告</h2>
+                    <p>基于你的测评结果，我们为你生成了个性化的分析报告</p>
+                </div>
+                
+                <div class="report-content" id="report-content">
+                    <div class="no-report">
+                        <p>你还没有完成测评，请先完成《生命说明书》和《个人优势挖掘》测评。</p>
+                        <button class="btn btn-primary" onclick="startAssessment('life-manual')">开始测评</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
